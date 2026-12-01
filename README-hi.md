@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-sr-ledger-hero-en-dark.webp">
-  <img src="docs/assets/dsh-sr-ledger-hero-en-light.webp" width="100%" alt="dsh-sr-ledger: चार रिकॉर्ड वाली एक समीक्षा जिसमें PubMed 10 और Embase 4 पहचाने गए, 4 डुप्लिकेट हटने पर 10 स्क्रीन हुए और 1 अध्ययन शामिल हुआ — केवल-जोड़ने वाले निर्णय लेजर से व्युत्पन्न PRISMA 2020 गणनाएँ">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-hero-en-light.webp" width="100%" alt="dsh-sr-ledger: चार रिकॉर्ड वाली एक समीक्षा जिसमें PubMed 10 और Embase 4 पहचाने गए, 4 डुप्लिकेट हटने पर 10 स्क्रीन हुए और 1 अध्ययन शामिल हुआ — केवल-जोड़ने वाले निर्णय लेजर से व्युत्पन्न PRISMA 2020 गणनाएँ">
 </picture>
 
 # dsh-sr-ledger
@@ -30,8 +30,8 @@
 - **`sr_prisma`** — PRISMA 2020 गणनाएँ व्युत्पन्न करता है, हैश-चेन ऑडिट लॉग सत्यापित करता है, इंटीग्रिटी समस्याएँ सूचीबद्ध करता है, और `<root>/exports` के अंतर्गत `prisma.json`, `prisma.md`, `evidence-table.md`, `ledger.json` लिखता है।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-sr-ledger-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-sr-ledger-flow-v5-light.svg" width="100%" alt="dsh-sr-ledger संरचना: sr_init प्रोटोकॉल रिवीजन लिखता है, sr_screen दोहरी स्क्रीनिंग दर्ज करता है और संघर्षों को adjudicator के लिए खुला रखता है, और sr_prisma PRISMA 2020 गणनाएँ व्युत्पन्न करके prisma.json, prisma.md, evidence-table.md और ledger.json लिखता है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-flow-v5-light.svg" width="100%" alt="dsh-sr-ledger संरचना: sr_init प्रोटोकॉल रिवीजन लिखता है, sr_screen दोहरी स्क्रीनिंग दर्ज करता है और संघर्षों को adjudicator के लिए खुला रखता है, और sr_prisma PRISMA 2020 गणनाएँ व्युत्पन्न करके prisma.json, prisma.md, evidence-table.md और ledger.json लिखता है">
 </picture>
 
 *संरचना: प्रोटोकॉल → स्क्रीनिंग → व्युत्पत्ति; `counts` और `integrity` दो आउटपुट हैं, संघर्ष तब तक खुला रहता है जब तक adjudicator कार्रवाई न करे, और प्रोटोकॉल का हर रिवीजन हैश-चेन में जुड़ता है। डायग्राम के अंदर केवल असली टूल नाम, फ़ील्ड नाम और निर्यात फ़ाइलें हैं, इसलिए एक ही चित्र पाँचों भाषाओं के लिए काम आता है।*
@@ -115,7 +115,7 @@ dsh --profile <name> --dump-config | grep dsh-sr-ledger
 
 ## मूल्यांकन
 
-![dsh-sr-ledger मूल्यांकन: लेजर spec का असली verbose रन — 12 केस जो प्रोटोकॉल रिवीजन, दोहरी-स्क्रीनिंग संघर्ष, केवल-adjudication समाधान, PRISMA व्युत्पत्ति और ऑडिट-चेन छेड़छाड़ पकड़ना कवर करते हैं](docs/assets/dsh-sr-ledger-demo.gif)
+![dsh-sr-ledger मूल्यांकन: लेजर spec का असली verbose रन — 12 केस जो प्रोटोकॉल रिवीजन, दोहरी-स्क्रीनिंग संघर्ष, केवल-adjudication समाधान, PRISMA व्युत्पत्ति और ऑडिट-चेन छेड़छाड़ पकड़ना कवर करते हैं](https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-demo.gif)
 
 *एनिमेटेड: 2026-11-21 को `pnpm exec vitest run test/ledger.spec.ts` का असली आउटपुट — लेजर इनवेरिएंट spec, इस रिपॉज़िटरी की चार spec फ़ाइलों में से एक। पास मार्कर और समय हटा दिए गए हैं; केस नाम और सारांश पंक्तियाँ जस की तस हैं।*
 

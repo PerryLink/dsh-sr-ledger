@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-sr-ledger-hero-en-dark.webp">
-  <img src="docs/assets/dsh-sr-ledger-hero-en-light.webp" width="100%" alt="dsh-sr-ledger: a four-record review where PubMed 10 plus Embase 4 are identified, 4 duplicates leave 10 screened and 1 study is included — the PRISMA 2020 counts derived from the append-only decision ledger">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-hero-en-light.webp" width="100%" alt="dsh-sr-ledger: a four-record review where PubMed 10 plus Embase 4 are identified, 4 duplicates leave 10 screened and 1 study is included — the PRISMA 2020 counts derived from the append-only decision ledger">
 </picture>
 
 # dsh-sr-ledger
@@ -30,8 +30,8 @@ Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
 - **`sr_prisma`** — derive the PRISMA 2020 counts, verify the hash-chained audit log, list integrity issues, and write `prisma.json`, `prisma.md`, `evidence-table.md`, `ledger.json` under `<root>/exports`.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-sr-ledger-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-sr-ledger-flow-v5-light.svg" width="100%" alt="dsh-sr-ledger structure: sr_init writes the protocol revisions, sr_screen records dual screening with conflicts held open for an adjudicator, and sr_prisma derives the PRISMA 2020 counts and writes prisma.json, prisma.md, evidence-table.md and ledger.json">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-flow-v5-light.svg" width="100%" alt="dsh-sr-ledger structure: sr_init writes the protocol revisions, sr_screen records dual screening with conflicts held open for an adjudicator, and sr_prisma derives the PRISMA 2020 counts and writes prisma.json, prisma.md, evidence-table.md and ledger.json">
 </picture>
 
 *Structure: protocol → screening → derivation; `counts` and `integrity` are the two outputs, a conflict stays open until an adjudicator acts, and every protocol revision is hash-chained. The token labels inside the diagram are the real tool names, field names and export files, so the same picture serves all five languages.*
@@ -115,7 +115,7 @@ dsh --profile <name> --dump-config | grep dsh-sr-ledger
 
 ## Evaluation
 
-![dsh-sr-ledger evaluation: the real verbose run of the ledger spec — 12 cases covering protocol revisions, dual-screening conflicts, adjudication-only resolution, PRISMA derivation and audit-chain tamper detection](docs/assets/dsh-sr-ledger-demo.gif)
+![dsh-sr-ledger evaluation: the real verbose run of the ledger spec — 12 cases covering protocol revisions, dual-screening conflicts, adjudication-only resolution, PRISMA derivation and audit-chain tamper detection](https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-demo.gif)
 
 *Animated: the real `pnpm exec vitest run test/ledger.spec.ts` output on 2026-11-21 — the ledger invariants spec, one of the four spec files in this repository. Pass markers and timings are omitted; the case names and the summary lines are verbatim.*
 

@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-sr-ledger-hero-en-dark.webp">
-  <img src="docs/assets/dsh-sr-ledger-hero-en-light.webp" width="100%" alt="dsh-sr-ledger: una revisión de cuatro registros donde se identifican PubMed 10 más Embase 4, 4 duplicados dejan 10 cribados y 1 estudio incluido — los recuentos PRISMA 2020 derivados del registro de decisiones de solo-anexar">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-hero-en-light.webp" width="100%" alt="dsh-sr-ledger: una revisión de cuatro registros donde se identifican PubMed 10 más Embase 4, 4 duplicados dejan 10 cribados y 1 estudio incluido — los recuentos PRISMA 2020 derivados del registro de decisiones de solo-anexar">
 </picture>
 
 # dsh-sr-ledger
@@ -30,8 +30,8 @@
 - **`sr_prisma`** — deriva los recuentos PRISMA 2020, verifica el registro de auditoría encadenado por hash, enumera los problemas de integridad y escribe `prisma.json`, `prisma.md`, `evidence-table.md` y `ledger.json` bajo `<root>/exports`.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-sr-ledger-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-sr-ledger-flow-v5-light.svg" width="100%" alt="dsh-sr-ledger estructura: sr_init escribe las revisiones del protocolo, sr_screen registra el doble cribado y mantiene los conflictos abiertos para un adjudicador, y sr_prisma deriva los recuentos PRISMA 2020 y escribe prisma.json, prisma.md, evidence-table.md y ledger.json">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-flow-v5-light.svg" width="100%" alt="dsh-sr-ledger estructura: sr_init escribe las revisiones del protocolo, sr_screen registra el doble cribado y mantiene los conflictos abiertos para un adjudicador, y sr_prisma deriva los recuentos PRISMA 2020 y escribe prisma.json, prisma.md, evidence-table.md y ledger.json">
 </picture>
 
 *Estructura: protocolo → cribado → derivación; `counts` e `integrity` son las dos salidas, un conflicto sigue abierto hasta que actúa un adjudicador, y cada revisión del protocolo va encadenada por hash. Las etiquetas del diagrama son los nombres reales de herramientas, campos y archivos de exportación, así que la misma imagen sirve para los cinco idiomas.*
@@ -115,7 +115,7 @@ dsh --profile <name> --dump-config | grep dsh-sr-ledger
 
 ## Evaluación
 
-![dsh-sr-ledger evaluación: la ejecución verbose real del spec del registro — 12 casos que cubren revisiones del protocolo, conflictos de doble cribado, resolución solo por adjudicación, derivación PRISMA y detección de manipulación de la cadena de auditoría](docs/assets/dsh-sr-ledger-demo.gif)
+![dsh-sr-ledger evaluación: la ejecución verbose real del spec del registro — 12 casos que cubren revisiones del protocolo, conflictos de doble cribado, resolución solo por adjudicación, derivación PRISMA y detección de manipulación de la cadena de auditoría](https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-demo.gif)
 
 *Animado: la salida real de `pnpm exec vitest run test/ledger.spec.ts` el 2026-11-21 — el spec de invariantes del registro, uno de los cuatro archivos de spec de este repositorio. Los marcadores de aprobado y los tiempos se omiten; los nombres de caso y las líneas de resumen son literales.*
 

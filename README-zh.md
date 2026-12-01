@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-sr-ledger-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-sr-ledger-hero-zh-light.webp" width="100%" alt="dsh-sr-ledger 配图：一个四条记录的综述——PubMed 10 加 Embase 4 共识别 14 条，去重 4 条后筛选 10 条，最终纳入 1 项研究；PRISMA 2020 计数全部由只追加的决策账本推导">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-hero-zh-light.webp" width="100%" alt="dsh-sr-ledger 配图：一个四条记录的综述——PubMed 10 加 Embase 4 共识别 14 条，去重 4 条后筛选 10 条，最终纳入 1 项研究；PRISMA 2020 计数全部由只追加的决策账本推导">
 </picture>
 
 # dsh-sr-ledger
@@ -30,8 +30,8 @@
 - **`sr_prisma`** —— 推导 PRISMA 2020 计数，校验哈希链式审计日志，列出完整性问题，并把 `prisma.json`、`prisma.md`、`evidence-table.md`、`ledger.json` 写入 `<root>/exports`。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-sr-ledger-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-sr-ledger-flow-v5-light.svg" width="100%" alt="dsh-sr-ledger 结构图：sr_init 写入方案修订，sr_screen 记录双人筛选并把冲突保持开启交给裁决人，sr_prisma 推导 PRISMA 2020 计数并写出 prisma.json、prisma.md、evidence-table.md 与 ledger.json">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-flow-v5-light.svg" width="100%" alt="dsh-sr-ledger 结构图：sr_init 写入方案修订，sr_screen 记录双人筛选并把冲突保持开启交给裁决人，sr_prisma 推导 PRISMA 2020 计数并写出 prisma.json、prisma.md、evidence-table.md 与 ledger.json">
 </picture>
 
 *结构：方案 → 筛选 → 推导；`counts` 与 `integrity` 是两条输出，冲突在裁决人处理前一直开启，每次方案修订都做哈希链接。图内只有真实的工具名、字段名与导出文件名，五语共用同一张结构图。*
@@ -115,7 +115,7 @@ dsh --profile <name> --dump-config | grep dsh-sr-ledger
 
 ## 评测
 
-![dsh-sr-ledger 评测：账本 spec 的真实 verbose 运行——12 个用例覆盖方案修订、双人筛选冲突、只能由裁决消解、PRISMA 推导与审计链篡改检测](docs/assets/dsh-sr-ledger-demo.gif)
+![dsh-sr-ledger 评测：账本 spec 的真实 verbose 运行——12 个用例覆盖方案修订、双人筛选冲突、只能由裁决消解、PRISMA 推导与审计链篡改检测](https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-demo.gif)
 
 *动图是 2026-11-21 真实运行的 `pnpm exec vitest run test/ledger.spec.ts` 输出——账本不变量 spec，本仓库四个 spec 文件之一。通过标记与耗时已省略；用例名与汇总行均为原样。*
 
