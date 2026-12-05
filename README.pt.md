@@ -11,7 +11,7 @@
 
 *Registra o protocolo, cada decisão de triagem com revisor e etapa, as adjudicações de conflitos e as avaliações RoB/GRADE — e então deriva o fluxo PRISMA e exporta a tabela de evidências. Nada é resolvido em silêncio.*
 
-Última verificação: DeepSeek Harness `dsh-v0.2.4-alpha.4` (2026-12-05).
+Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [English](README.md) · [简体中文](README.zh.md) · [Español](README.es.md) · [हिन्दी](README.hi.md)
 
