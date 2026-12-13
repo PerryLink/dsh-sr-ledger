@@ -117,6 +117,8 @@ dsh --profile <name> --dump-config | grep dsh-sr-ledger
 
 ![dsh-sr-ledger evaluación: la ejecución verbose real del spec del registro — 12 casos que cubren revisiones del protocolo, conflictos de doble cribado, resolución solo por adjudicación, derivación PRISMA y detección de manipulación de la cadena de auditoría](https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-demo.gif)
 
+*Mockup ilustrativo: fotogramas renderizados a partir de la salida real del comando; no es una captura de pantalla.*
+
 *Animado: la salida real de `pnpm exec vitest run test/ledger.spec.ts` el 2026-11-21 — el spec de invariantes del registro, uno de los cuatro archivos de spec de este repositorio. Los marcadores de aprobado y los tiempos se omiten; los nombres de caso y las líneas de resumen son literales.*
 
 **27 pruebas**: revisión del protocolo, historial completo de revisiones y deduplicación, rechazo de registros inválidos, creación de conflictos de doble cribado, resolución solo por adjudicación, exigencia de motivo de exclusión, rechazo de adjudicación sin conflicto, rechazo de registros desconocidos, rechazo atómico de una evaluación/rol inválidos, registro RoB/GRADE, derivación de recuentos PRISMA, contenido del paquete de exportación, detección de manipulación de la cadena de auditoría, mapeo de IO, esquemas de herramientas y ejecución de extremo a extremo, contrato del paquete.

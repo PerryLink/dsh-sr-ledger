@@ -117,6 +117,8 @@ dsh --profile <name> --dump-config | grep dsh-sr-ledger
 
 ![dsh-sr-ledger 评测：账本 spec 的真实 verbose 运行——12 个用例覆盖方案修订、双人筛选冲突、只能由裁决消解、PRISMA 推导与审计链篡改检测](https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-demo.gif)
 
+*示意渲染（Illustrative mockup）：由真实命令输出渲染的示意帧，不是真实截图。*
+
 *动图是 2026-11-21 真实运行的 `pnpm exec vitest run test/ledger.spec.ts` 输出——账本不变量 spec，本仓库四个 spec 文件之一。通过标记与耗时已省略；用例名与汇总行均为原样。*
 
 **27 个测试**：方案修订、完整修订历史与去重、拒绝非法记录、双人筛选产生冲突、冲突只能由裁决消解、强制排除理由、拒绝无冲突的裁决、拒绝未知记录、非法评估/角色会被原子性拒绝、RoB/GRADE 记录、PRISMA 计数推导、导出包内容、审计链篡改检测、IO 映射、工具 schema 与端到端执行、包契约。
