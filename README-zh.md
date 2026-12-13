@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-hero-zh-light.webp" width="100%" alt="dsh-sr-ledger 配图：一个四条记录的综述——PubMed 10 加 Embase 4 共识别 14 条，去重 4 条后筛选 10 条，最终纳入 1 项研究；PRISMA 2020 计数全部由只追加的决策账本推导">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-tool-card-2026-12-13.png" width="100%" alt="dsh-sr-ledger 真实工具结果卡片：DeepSeek Harness Web UI 中 sr_import 工具调用展开后的输入参数与工具真实返回的解析/去重摘要（parsed 4, added 3, duplicate 1, skipped 1 + 跳过警告）；同一轮另有 5 次真实 sr_screen 决策和 sr_prisma 由只追加账本推导的 PRISMA 2020 计数（纳入 1、标题摘要排除 1、全文排除 1、账本链 intact / 7 events）">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>sr_import</code> 工具结果的真实渲染——输入为按工具 schema 构造的 BibTeX 导出（3 条有效记录 + 1 条重复 DOI + 1 条缺标题，用于触发真实的去重与跳过计数），输出是工具真实返回的解析/去重摘要（parsed 4, added 3, duplicate 1, skipped 1 + 跳过警告）；同一轮另有 5 次真实 sr_screen 决策和 sr_prisma 由只追加账本推导的 PRISMA 2020 计数（纳入 1、标题摘要排除 1、全文排除 1、账本链 intact / 7 events）。会话由真实工具输出构造成 fixture 再交给宿主读取并渲染，非示意图。</sub>
 
 # dsh-sr-ledger
 
@@ -35,6 +34,8 @@
 </picture>
 
 *结构：方案 → 筛选 → 推导；`counts` 与 `integrity` 是两条输出，冲突在裁决人处理前一直开启，每次方案修订都做哈希链接。图内只有真实的工具名、字段名与导出文件名，五语共用同一张结构图。*
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-sr-ledger-tool-card-2026-12-13.png`：`sr_import` 在按工具 schema 构造的 BibTeX 导出（3 条有效记录 + 1 条重复 DOI + 1 条缺标题，用于触发真实的去重与跳过计数）上真实运行（本地执行 `tool.execute()` + `tool.output.render()`；输入是按工具 schema 构造的最小合法输入（`input_constructed: true`），构造说明记在同目录 `capture.json`），其输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH dsh-v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用，均为示意图。
 
 ## 它不做什么
 

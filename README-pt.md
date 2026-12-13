@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-hero-en-light.webp" width="100%" alt="dsh-sr-ledger: uma revisão de quatro registros em que PubMed 10 mais Embase 4 são identificados, 4 duplicatas deixam 10 triados e 1 estudo incluído — as contagens PRISMA 2020 derivadas do registro de decisões somente-anexação">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-sr-ledger: a chamada sr_import expandida na interface web do DeepSeek Harness, com os argumentos de entrada e o resumo real de análise/deduplicação (parsed 4, added 3, duplicate 1, skipped 1 e o aviso de omissão); o mesmo turno registra ainda 5 decisões reais de sr_screen e as contagens PRISMA 2020 derivadas pelo sr_prisma do ledger append-only (1 incluído, 1 excluído em título/resumo, 1 excluído em texto completo, cadeia intacta / 7 eventos)">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>sr_import</code> — a entrada é uma exportação BibTeX construída a partir do esquema da ferramenta (3 registos utilizáveis + 1 DOI duplicado + 1 entrada sem título, que acionam a contagem real de deduplicação/omissão) e a saída é resumo real de análise/deduplicação (parsed 4, added 3, duplicate 1, skipped 1 e o aviso de omissão); o mesmo turno registra ainda 5 decisões reais de sr_screen e as contagens PRISMA 2020 derivadas pelo sr_prisma do ledger append-only (1 incluído, 1 excluído em título/resumo, 1 excluído em texto completo, cadeia intacta / 7 eventos). A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-sr-ledger
 
@@ -35,6 +34,8 @@
 </picture>
 
 *Estrutura: protocolo → triagem → derivação; `counts` e `integrity` são as duas saídas, um conflito permanece aberto até que um adjudicador atue, e cada revisão do protocolo é encadeada por hash. Os rótulos do diagrama são os nomes reais de ferramentas, campos e arquivos de exportação, então a mesma imagem serve aos cinco idiomas.*
+
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-sr-ledger-tool-card-2026-12-13.png`: `sr_import` foi executada de verdade sobre uma exportação BibTeX construída a partir do esquema da ferramenta (3 registos utilizáveis + 1 DOI duplicado + 1 entrada sem título, que acionam a contagem real de deduplicação/omissão) (execução local de `tool.execute()` + `tool.output.render()`; as entradas e respostas dos fornecedores vêm de fixtures do repositório ou recursos incluídos, e a construção da entrada está registada no `capture.json` ao lado); a sua saída foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH dsh-v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas e continuam a ser mockups ilustrativos.
 
 ## O que ele não faz
 

@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.11] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-sr-ledger-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool result is this plugin's genuine `sr_import` output on a constructed BibTeX export (parsed 4, added 3, duplicate 1, skipped 1 + skip warning). The same session records 5 real `sr_screen` decisions and runs `sr_prisma`, which derives the PRISMA 2020 counts from the append-only ledger (1 included, 1 excluded at title/abstract, 1 excluded at full text, ledger chain intact, 7 audit events). `capture.json` / `screenshots.json` (new) record the capture as `real: true` together with the session fixture, generation command, selectors, assertions, sha256 and how the input was constructed (`input_constructed: true`). `src/version.ts` bumped with `package.json`. Generated banner/flow/demo images stay in docs/assets as illustrative mockups. No code/API change.
+
 ## [0.2.10] - 2026-12-13
 
 ### Fixed

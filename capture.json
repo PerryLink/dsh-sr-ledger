@@ -1,0 +1,54 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "dsh-sr-ledger",
+  "storyboard": [
+    "$ pnpm test",
+    "$ pnpm run check"
+  ],
+  "commands": [
+    "pnpm test",
+    "pnpm run check"
+  ],
+  "size": {
+    "hero": "1280x720",
+    "gif": "960x540",
+    "gifSeconds": 4
+  },
+  "illustrative": true,
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH dsh-v0.3.0-rc.1 Web UI and captured with Playwright.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-sr-ledger-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "input_constructed": true,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T14:20:41.324Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-sr-ledger-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-aa/toolview-sr-ledger-20261213/session.v4.jsonl",
+      "tool": "sr_import",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-aa/spec-dsh-sr-ledger.json",
+      "session_builder": "make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-aa/scripts/capture-real.mjs <token-url-file> toolview-sr-ledger-20261213 sr_import docs/assets/dsh-sr-ledger-tool-card-2026-12-13.png capture-facts.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "input_construction": "input_constructed: true. This repo ships no samples, so the BibTeX export is the smallest legal input built from the sr_import parameter schema and the README import section: 3 usable records + 1 duplicate DOI (deduplicated by the real parser) + 1 title-less entry (skipped and counted). Screening decisions (reviewer ids, stages, exclusion reasons) are constructed minimal legal decisions. All outputs are the tools' genuine output.render() text.",
+      "selectors": {
+        "tool_card": "[data-tool=\"sr_import\"]",
+        "card_state_ok": "[data-tool=\"sr_import\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity]",
+        "expand_card": "[data-tool=\"sr_import\"] [data-disclosure-row]"
+      },
+      "image_sha256": "2966bbeea5777f1c560d42a03fe9aef85c8b2e57dc682ec533b4d2acf393b941",
+      "image_bytes": 140934,
+      "session_fixture_sha256": "b6402a4e7b41a6196d579d0c6fa2607134d39ed13386419b31bca5120abc91f7",
+      "spec_sha256": "7b63d0ca6ff773474d63c0945d53c0776b6123b0e9dbe4a1e34cb7f301edbfe3",
+      "alt": "dsh-sr-ledger real tool-result card: the sr_import call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine the real parse/dedup summary (parsed 4, added 3, duplicate 1, skipped 1 plus the skip warning); the same turn also records 5 real sr_screen decisions and the PRISMA 2020 counts derived by sr_prisma from the append-only ledger (1 included, 1 excluded at title/abstract, 1 excluded at full text, ledger chain intact / 7 events)",
+      "caption": "Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>sr_import</code> tool result \u2014 the input is a BibTeX export constructed from the tool schema (3 usable records + 1 duplicate DOI + 1 title-less entry, which trigger the real dedup/skip counting) and the output is the tool's genuine the real parse/dedup summary (parsed 4, added 3, duplicate 1, skipped 1 plus the skip warning); the same turn also records 5 real sr_screen decisions and the PRISMA 2020 counts derived by sr_prisma from the append-only ledger (1 included, 1 excluded at title/abstract, 1 excluded at full text, ledger chain intact / 7 events). The session is a fixture built from the real tool output and loaded by the host, not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-sr-ledger-tool-card-2026-12-13.png"
+}

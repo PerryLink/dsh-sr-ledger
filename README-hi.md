@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-hero-en-light.webp" width="100%" alt="dsh-sr-ledger: चार रिकॉर्ड वाली एक समीक्षा जिसमें PubMed 10 और Embase 4 पहचाने गए, 4 डुप्लिकेट हटने पर 10 स्क्रीन हुए और 1 अध्ययन शामिल हुआ — केवल-जोड़ने वाले निर्णय लेजर से व्युत्पन्न PRISMA 2020 गणनाएँ">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-tool-card-2026-12-13.png" width="100%" alt="dsh-sr-ledger का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में sr_import कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और वास्तविक पार्स/डिडुप सारांश (parsed 4, added 3, duplicate 1, skipped 1 और स्किप चेतावनी); उसी टर्न में 5 वास्तविक sr_screen निर्णय और append-only लेजर से sr_prisma द्वारा निकाले गए PRISMA 2020 आँकड़े (1 शामिल, 1 शीर्षक/सार में बाहर, 1 पूर्ण-पाठ में बाहर, लेजर श्रृंखला intact / 7 events)">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>sr_import</code> टूल-परिणाम का Web UI रेंडर — इनपुट टूल schema से बनाया गया BibTeX निर्यात (3 उपयोगी रिकॉर्ड + 1 डुप्लिकेट DOI + 1 बिना शीर्षक प्रविष्टि, जो वास्तविक डिडुप और स्किप गिनती चलाते हैं) है और आउटपुट वास्तविक पार्स/डिडुप सारांश (parsed 4, added 3, duplicate 1, skipped 1 और स्किप चेतावनी); उसी टर्न में 5 वास्तविक sr_screen निर्णय और append-only लेजर से sr_prisma द्वारा निकाले गए PRISMA 2020 आँकड़े (1 शामिल, 1 शीर्षक/सार में बाहर, 1 पूर्ण-पाठ में बाहर, लेजर श्रृंखला intact / 7 events)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-sr-ledger
 
@@ -35,6 +34,8 @@
 </picture>
 
 *संरचना: प्रोटोकॉल → स्क्रीनिंग → व्युत्पत्ति; `counts` और `integrity` दो आउटपुट हैं, संघर्ष तब तक खुला रहता है जब तक adjudicator कार्रवाई न करे, और प्रोटोकॉल का हर रिवीजन हैश-चेन में जुड़ता है। डायग्राम के अंदर केवल असली टूल नाम, फ़ील्ड नाम और निर्यात फ़ाइलें हैं, इसलिए एक ही चित्र पाँचों भाषाओं के लिए काम आता है।*
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-sr-ledger-tool-card-2026-12-13.png`: `sr_import` टूल schema से बनाया गया BibTeX निर्यात (3 उपयोगी रिकॉर्ड + 1 डुप्लिकेट DOI + 1 बिना शीर्षक प्रविष्टि, जो वास्तविक डिडुप और स्किप गिनती चलाते हैं) पर वास्तव में चलाया गया (स्थानीय रूप से `tool.execute()` + `tool.output.render()`; इनपुट और provider उत्तर रिपॉज़िटरी के टेस्ट fixtures या बंडल संसाधनों से हैं, और इनपुट निर्माण पास के `capture.json` में दर्ज है); इसका आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH dsh-v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं और इलस्ट्रेटिव mockups ही हैं।
 
 ## यह क्या नहीं करता
 

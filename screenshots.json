@@ -1,0 +1,47 @@
+[
+  {
+    "path": "docs/assets/dsh-sr-ledger-hero-en-light.webp",
+    "kind": "hero",
+    "alt": "dsh-sr-ledger generated hero banner (English, light)",
+    "caption": "Illustrative mockup: generated hero banner retained for external links; the README hero is now the real tool-result-card screenshot.",
+    "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-sr-ledger-hero-zh-light.webp",
+    "kind": "hero",
+    "alt": "dsh-sr-ledger generated hero banner (Chinese, light)",
+    "caption": "Illustrative mockup: generated hero banner retained for external links; the README hero is now the real tool-result-card screenshot.",
+    "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-sr-ledger-demo.gif",
+    "kind": "demo",
+    "alt": "Animated dsh-sr-ledger terminal session",
+    "caption": "Illustrative mockup: generated demo frames retained for external links.",
+    "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-sr-ledger-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-sr-ledger real tool-result card: the sr_import call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine the real parse/dedup summary (parsed 4, added 3, duplicate 1, skipped 1 plus the skip warning); the same turn also records 5 real sr_screen decisions and the PRISMA 2020 counts derived by sr_prisma from the append-only ledger (1 included, 1 excluded at title/abstract, 1 excluded at full text, ledger chain intact / 7 events)",
+    "caption": "Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>sr_import</code> tool result \u2014 the input is a BibTeX export constructed from the tool schema (3 usable records + 1 duplicate DOI + 1 title-less entry, which trigger the real dedup/skip counting) and the output is the tool's genuine the real parse/dedup summary (parsed 4, added 3, duplicate 1, skipped 1 plus the skip warning); the same turn also records 5 real sr_screen decisions and the PRISMA 2020 counts derived by sr_prisma from the append-only ledger (1 included, 1 excluded at title/abstract, 1 excluded at full text, ledger chain intact / 7 events). The session is a fixture built from the real tool output and loaded by the host, not a mockup.",
+    "real": true,
+    "input_constructed": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T14:20:41.324Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-aa/toolview-sr-ledger-20261213/session.v4.jsonl",
+    "session_id": "toolview-sr-ledger-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-aa/scripts/capture-real.mjs <token-url-file> toolview-sr-ledger-20261213 sr_import docs/assets/dsh-sr-ledger-tool-card-2026-12-13.png capture-facts.json",
+    "input_construction": "input_constructed: true. This repo ships no samples, so the BibTeX export is the smallest legal input built from the sr_import parameter schema and the README import section: 3 usable records + 1 duplicate DOI (deduplicated by the real parser) + 1 title-less entry (skipped and counted). Screening decisions (reviewer ids, stages, exclusion reasons) are constructed minimal legal decisions. All outputs are the tools' genuine output.render() text.",
+    "selectors": {
+      "tool_card": "[data-tool=\"sr_import\"]",
+      "card_state_ok": "[data-tool=\"sr_import\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity]",
+      "expand_card": "[data-tool=\"sr_import\"] [data-disclosure-row]"
+    },
+    "image_sha256": "2966bbeea5777f1c560d42a03fe9aef85c8b2e57dc682ec533b4d2acf393b941",
+    "image_bytes": 140934
+  }
+]

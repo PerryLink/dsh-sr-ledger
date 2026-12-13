@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-hero-en-light.webp" width="100%" alt="dsh-sr-ledger: a four-record review where PubMed 10 plus Embase 4 are identified, 4 duplicates leave 10 screened and 1 study is included — the PRISMA 2020 counts derived from the append-only decision ledger">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-sr-ledger/main/docs/assets/dsh-sr-ledger-tool-card-2026-12-13.png" width="100%" alt="dsh-sr-ledger real tool-result card: the sr_import call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine parse/dedup summary (parsed 4, added 3, duplicate 1, skipped 1 plus the skip warning); the same turn also records 5 real sr_screen decisions and the PRISMA 2020 counts derived by sr_prisma from the append-only ledger (1 included, 1 excluded at title/abstract, 1 excluded at full text, ledger chain intact / 7 events)">
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>sr_import</code> tool result — the input is a BibTeX export constructed from the tool schema (3 usable records + 1 duplicate DOI + 1 title-less entry, which trigger the real dedup/skip counting) and the output is the tool's genuine parse/dedup summary (parsed 4, added 3, duplicate 1, skipped 1 plus the skip warning); the same turn also records 5 real sr_screen decisions and the PRISMA 2020 counts derived by sr_prisma from the append-only ledger (1 included, 1 excluded at title/abstract, 1 excluded at full text, ledger chain intact / 7 events). The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-sr-ledger
 
@@ -35,6 +34,8 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 </picture>
 
 *Structure: protocol → screening → derivation; `counts` and `integrity` are the two outputs, a conflict stays open until an adjudicator acts, and every protocol revision is hash-chained. The token labels inside the diagram are the real tool names, field names and export files, so the same picture serves all five languages.*
+
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-sr-ledger-tool-card-2026-12-13.png`: `sr_import` was run for real on a BibTeX export constructed from the tool schema (3 usable records + 1 duplicate DOI + 1 title-less entry, which trigger the real dedup/skip counting) (locally executing `tool.execute()` + `tool.output.render()`; the input is the smallest legal input constructed from the tool schema (flagged `input_constructed: true`) and its construction is recorded in the neighbouring `capture.json`); its output was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH dsh-v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links and remain illustrative mockups.
 
 ## What it does not do
 
