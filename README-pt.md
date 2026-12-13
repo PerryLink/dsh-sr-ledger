@@ -6,6 +6,8 @@
 
 # dsh-sr-ledger
 
+Versão atual `0.2.11`.
+
 **Um registro de revisão sistemática que sobrevive à revisão: somente-anexação, dupla triagem, PRISMA 2020, verificável por auditoria.**
 
 *Registra o protocolo, cada decisão de triagem com revisor e etapa, as adjudicações de conflitos e as avaliações RoB/GRADE — e então deriva o fluxo PRISMA e exporta a tabela de evidências. Nada é resolvido em silêncio.*

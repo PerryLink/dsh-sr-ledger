@@ -6,6 +6,8 @@
 
 # dsh-sr-ledger
 
+Current version `0.2.11`.
+
 **A systematic-review ledger that survives review: append-only, dual-screened, PRISMA 2020, audit-verifiable.**
 
 *Records the protocol, every screening decision with reviewer and stage, conflict adjudications and RoB/GRADE assessments — then derives the PRISMA flow and exports the evidence table. Nothing is silently resolved.*
