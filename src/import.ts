@@ -120,7 +120,14 @@ export function parseRis(text: string): { records: ImportRecord[]; skipped: numb
       continue
     }
     const match = /^([A-Z][A-Z0-9])\s{2,}-\s?(.*)$/u.exec(line)
-    if (match === null) continue
+    if (match === null) {
+      // RIS continuation lines (indented or plain) belong to the last tag.
+      if (line.trim() === '' || fields.size === 0) continue
+      const lastKey = [...fields.keys()].at(-1)!
+      const list = fields.get(lastKey)!
+      list[list.length - 1] = `${list.at(-1)!} ${line.trim()}`
+      continue
+    }
     const tag = match[1]!
     const value = match[2] ?? ''
     const list = fields.get(tag) ?? []
@@ -272,9 +279,10 @@ function cslAuthors(value: unknown): string[] {
  * @returns records plus skipped-entry count.
  */
 export function parseCslJson(text: string): { records: ImportRecord[]; skipped: number } {
+  const content = text.replace(/^\uFEFF/u, '')
   let parsed: unknown
   try {
-    parsed = JSON.parse(text)
+    parsed = JSON.parse(content)
   } catch (error) {
     throw new ImportError('PARSE_FAILED', `CSL-JSON is not valid JSON: ${(error as Error).message}`)
   }
@@ -315,28 +323,46 @@ export function parseCslJson(text: string): { records: ImportRecord[]; skipped: 
   return { records, skipped }
 }
 
-function parseCsvLine(line: string): string[] {
-  const values: string[] = []
+function parseCsvRecords(text: string): string[][] {
+  const records: string[][] = []
+  let record: string[] = []
   let value = ''
   let quoted = false
-  for (let index = 0; index < line.length; index += 1) {
-    const char = line[index]!
-    if (char === '"') {
-      if (quoted && line[index + 1] === '"') {
-        value += '"'
-        index += 1
+  const pushRecord = (): void => {
+    record.push(value)
+    value = ''
+    if (!(record.length === 1 && record[0]!.trim() === '')) records.push(record)
+    record = []
+  }
+  for (let index = 0; index < text.length; index += 1) {
+    const char = text[index]!
+    if (quoted) {
+      if (char === '"') {
+        if (text[index + 1] === '"') {
+          value += '"'
+          index += 1
+        } else {
+          quoted = false
+        }
       } else {
-        quoted = !quoted
+        value += char
       }
-    } else if (char === ',' && !quoted) {
-      values.push(value)
+      continue
+    }
+    if (char === '"') {
+      quoted = true
+    } else if (char === ',') {
+      record.push(value)
       value = ''
+    } else if (char === '\r' || char === '\n') {
+      if (char === '\r' && text[index + 1] === '\n') index += 1
+      pushRecord()
     } else {
       value += char
     }
   }
-  values.push(value)
-  return values
+  if (value !== '' || record.length > 0 || quoted) pushRecord()
+  return records
 }
 
 /**
@@ -345,9 +371,9 @@ function parseCsvLine(line: string): string[] {
  * @returns records plus skipped-row count.
  */
 export function parseCsv(text: string): { records: ImportRecord[]; skipped: number } {
-  const lines = text.split(/\r?\n/u).filter(line => line.trim() !== '')
-  if (lines.length < 2) return { records: [], skipped: 0 }
-  const header = parseCsvLine(lines[0]!).map(cell => cell.trim().toLowerCase())
+  const rows = parseCsvRecords(text)
+  if (rows.length < 2) return { records: [], skipped: 0 }
+  const header = rows[0]!.map(cell => cell.trim().toLowerCase())
   const indexOf = (...names: string[]): number => {
     for (const name of names) {
       const index = header.indexOf(name)
@@ -364,8 +390,7 @@ export function parseCsv(text: string): { records: ImportRecord[]; skipped: numb
   const arxivIndex = indexOf('arxiv', 'eprint')
   const records: ImportRecord[] = []
   let skipped = 0
-  for (const line of lines.slice(1)) {
-    const cells = parseCsvLine(line)
+  for (const cells of rows.slice(1)) {
     const title = clean(cells[titleIndex])
     if (title === '') {
       skipped += 1
@@ -421,17 +446,18 @@ export function detectFormat(text: string): ImportFormat | undefined {
  * @returns the parsed records, format, skipped count and warnings.
  */
 export function parseImport(text: string, format?: ImportFormat): ImportParseResult {
-  const resolved = format ?? detectFormat(text)
+  const content = text.replace(/^\uFEFF/u, '')
+  const resolved = format ?? detectFormat(content)
   if (resolved === undefined) {
     throw new ImportError('INVALID_FORMAT', 'could not detect RIS/BibTeX/CSL-JSON/CSV; pass format explicitly')
   }
   const parsed = resolved === 'ris'
-    ? parseRis(text)
+    ? parseRis(content)
     : resolved === 'bibtex'
-      ? parseBibtex(text)
+      ? parseBibtex(content)
       : resolved === 'csl-json'
-        ? parseCslJson(text)
-        : parseCsv(text)
+        ? parseCslJson(content)
+        : parseCsv(content)
   const warnings: string[] = []
   if (parsed.skipped > 0) warnings.push(`${parsed.skipped} entr${parsed.skipped === 1 ? 'y' : 'ies'} skipped (no usable title or malformed)`)
   return { format: resolved, records: parsed.records, skipped: parsed.skipped, warnings }

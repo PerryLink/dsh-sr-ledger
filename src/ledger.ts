@@ -217,6 +217,7 @@ export class SrLedger {
     await this.ensure()
     await appendFile(this.paths.decisions, `${JSON.stringify(line)}\n`, 'utf8')
     await this.#audit('sr.decision', {
+      lineHash: sha256Hex(JSON.stringify(line)),
       recordId: line.recordId,
       reviewer: line.reviewer,
       stage: line.stage,
@@ -231,6 +232,7 @@ export class SrLedger {
     await this.ensure()
     await appendFile(this.paths.assessments, `${JSON.stringify(line)}\n`, 'utf8')
     await this.#audit('sr.assessment', {
+      lineHash: sha256Hex(JSON.stringify(line)),
       recordId: line.recordId,
       tool: line.tool,
       domain: line.domain,
@@ -262,16 +264,18 @@ export class SrLedger {
     const existing = new Set((await this.records()).map(record => record.recordId))
     let added = 0
     let skipped = 0
+    const addedRecords: Array<{ recordId: string; hash: string }> = []
     for (const record of records) {
       if (existing.has(record.recordId)) {
         skipped += 1
         continue
       }
       await appendFile(this.paths.records, `${JSON.stringify(record)}\n`, 'utf8')
+      addedRecords.push({ recordId: record.recordId, hash: sha256Hex(JSON.stringify(record)) })
       existing.add(record.recordId)
       added += 1
     }
-    if (added > 0) await this.#audit('sr.records', { added, skipped })
+    if (added > 0) await this.#audit('sr.records', { added, skipped, records: addedRecords })
     return { added, skipped }
   }
 
@@ -316,6 +320,86 @@ export class SrLedger {
       const hash = sha256Hex(canonicalJson({ spec: line.spec, prevHash: line.prevHash }))
       if (hash !== line.hash) issues.push(`review-history at ${index}: hash mismatch (revision ${line.spec.revision})`)
       expectedPrev = line.hash
+    }
+    const currentReview = await this.review()
+    const latestHistory = history.at(-1)
+    if (currentReview === undefined) {
+      if (latestHistory !== undefined) issues.push('current review.json is missing while review-history records revisions')
+    } else if (latestHistory === undefined) {
+      issues.push('review.json exists without a review-history entry')
+    } else if (sha256Hex(canonicalJson(currentReview)) !== sha256Hex(canonicalJson(latestHistory.spec))) {
+      issues.push('current review.json does not match the latest review-history protocol revision')
+    }
+    const rawLines = async (file: string): Promise<string[]> => {
+      try {
+        return (await readFile(file, 'utf8')).split('\n').filter(line => line.trim() !== '')
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code === 'ENOENT') return []
+        throw error
+      }
+    }
+    const checkJournal = async (
+      file: string,
+      eventType: string,
+      fields: readonly string[],
+      label: string,
+    ): Promise<void> => {
+      const lines = await rawLines(file)
+      const journalEvents = events.filter(event => event.type === eventType)
+      if (lines.length !== journalEvents.length) {
+        issues.push(`${label} has ${lines.length} line(s) but the audit chain records ${journalEvents.length} event(s)`)
+      }
+      const count = Math.min(lines.length, journalEvents.length)
+      for (let index = 0; index < count; index += 1) {
+        const raw = lines[index]!
+        let parsed: Record<string, unknown>
+        try {
+          parsed = JSON.parse(raw) as Record<string, unknown>
+        } catch {
+          issues.push(`${label} at ${index}: invalid JSON`)
+          continue
+        }
+        const payload = (journalEvents[index]!.payload ?? {}) as Record<string, unknown>
+        if (typeof payload['lineHash'] === 'string') {
+          if (payload['lineHash'] !== sha256Hex(raw)) {
+            issues.push(`${label} at ${index}: line hash does not match the audit chain`)
+          }
+        } else {
+          for (const field of fields) {
+            if (JSON.stringify(parsed[field]) !== JSON.stringify(payload[field])) {
+              issues.push(`${label} at ${index}: field ${field} does not match the audit chain`)
+            }
+          }
+        }
+      }
+    }
+    await checkJournal(this.paths.decisions, 'sr.decision', ['recordId', 'reviewer', 'stage', 'decision', 'role', 'reason'], 'decisions.jsonl')
+    await checkJournal(this.paths.assessments, 'sr.assessment', ['recordId', 'tool', 'domain', 'judgement', 'reviewer'], 'assessments.jsonl')
+    const recordLines = await rawLines(this.paths.records)
+    const recordHashes = new Map<string, string>()
+    for (const event of events) {
+      if (event.type !== 'sr.records') continue
+      const payload = (event.payload ?? {}) as { records?: Array<{ recordId?: unknown; hash?: unknown }> }
+      for (const entry of payload.records ?? []) {
+        if (typeof entry.recordId === 'string' && typeof entry.hash === 'string') recordHashes.set(entry.recordId, entry.hash)
+      }
+    }
+    for (let index = 0; index < recordLines.length; index += 1) {
+      const raw = recordLines[index]!
+      let record: { recordId?: unknown }
+      try {
+        record = JSON.parse(raw) as { recordId?: unknown }
+      } catch {
+        issues.push(`records.jsonl at ${index}: invalid JSON`)
+        continue
+      }
+      const id = typeof record.recordId === 'string' ? record.recordId : undefined
+      const expected = id === undefined ? undefined : recordHashes.get(id)
+      if (expected === undefined) {
+        issues.push(`records.jsonl at ${index}: record is not covered by the audit chain`)
+      } else if (expected !== sha256Hex(raw)) {
+        issues.push(`records.jsonl at ${index}: record hash does not match the audit chain`)
+      }
     }
     return { ok: issues.length === 0, issues, events: events.length }
   }

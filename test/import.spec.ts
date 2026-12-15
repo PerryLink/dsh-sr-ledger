@@ -71,6 +71,12 @@ describe('RIS', () => {
     })
     expect(parsed.skipped).toBe(1)
   })
+
+  it('joins continuation lines into the last field', () => {
+    const parsed = parseRis('TY  - JOUR\nTI  - A very long title\n  continued here\nPY  - 2020\nER  -\n')
+    expect(parsed.records[0]?.title).toBe('A very long title continued here')
+    expect(parsed.records[0]?.year).toBe(2020)
+  })
 })
 
 describe('BibTeX', () => {
@@ -98,6 +104,14 @@ describe('CSL-JSON', () => {
     expect(parseCslJson(JSON.stringify({ items: [{ title: 'X' }] })).records).toHaveLength(1)
     expect(() => parseCslJson('not json')).toThrow(ImportError)
   })
+
+  it('accepts a UTF-8 BOM in direct and auto-detected imports', () => {
+    const bom = String.fromCharCode(0xfeff)
+    expect(parseCslJson(bom + CSL).records).toHaveLength(1)
+    const detected = parseImport(bom + CSL)
+    expect(detected.format).toBe('csl-json')
+    expect(detected.records).toHaveLength(1)
+  })
 })
 
 describe('CSV', () => {
@@ -107,6 +121,14 @@ describe('CSV', () => {
     expect(parsed.records[0]?.title).toBe('A study, with commas')
     expect(parsed.records[0]?.authors).toEqual(['Doe, Jane', 'Roe, Richard'])
     expect(parsed.skipped).toBe(1)
+  })
+
+  it('supports quoted fields containing newlines', () => {
+    const csv = 'title,authors,year\n"A study\nwith a line break",Doe, 2020\n"Second",Roe,2021\n'
+    const parsed = parseCsv(csv)
+    expect(parsed.records).toHaveLength(2)
+    expect(parsed.records[0]?.title).toBe('A study with a line break')
+    expect(parsed.records[1]?.title).toBe('Second')
   })
 })
 

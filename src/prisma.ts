@@ -25,6 +25,10 @@ export interface PrismaCounts {
   readonly excludedFullText: number
   readonly excludedFullTextReasons: ReadonlyArray<{ readonly reason: string; readonly count: number }>
   readonly included: number
+  /** Manual PRISMA box: studies included in the previous version of the review. */
+  readonly previousStudiesIncluded: number
+  /** Studies included in review across the previous and current versions. */
+  readonly includedTotal: number
   readonly reportsOfIncludedStudies: number
   readonly conflicts: number
   readonly recordsWithoutDecision: number
@@ -77,6 +81,7 @@ export function computePrisma(
   const reportsNotRetrieved = review.manual?.recordsNotRetrieved ?? 0
   const excludedFull = ft.filter(state => state.final === 'exclude')
   const included = ft.filter(state => state.final === 'include').length
+  const previousStudiesIncluded = review.manual?.previousStudiesIncluded ?? 0
   const reasonCounts = new Map<string, number>()
   for (const state of excludedFull) {
     const reason = state.adjudication?.reason ?? Object.values(state.byReviewer)[0]?.reason ?? '(no reason)'
@@ -149,6 +154,8 @@ export function computePrisma(
       excludedFullText: excludedFull.length,
       excludedFullTextReasons: [...reasonCounts.entries()].map(([reason, count]) => ({ reason, count })),
       included,
+      previousStudiesIncluded,
+      includedTotal: included + previousStudiesIncluded,
       reportsOfIncludedStudies: review.manual?.reportsOfIncludedStudies ?? included,
       conflicts: unresolved,
       recordsWithoutDecision: records.filter(record => !screenedIds.has(record.recordId)).length,
@@ -184,7 +191,11 @@ export function renderPrismaMarkdown(review: ReviewSpec, result: PrismaResult): 
   lines.push(`| Reports not retrieved | ${counts.reportsNotRetrieved} |`)
   lines.push(`| Reports assessed for eligibility | ${counts.assessedForEligibility} |`)
   lines.push(`| Reports excluded at full text | ${counts.excludedFullText} |`)
-  lines.push(`| Studies included in review | ${counts.included} |`)
+  lines.push(`| Studies included in review${counts.previousStudiesIncluded > 0 ? ' (this version)' : ''} | ${counts.included} |`)
+  if (counts.previousStudiesIncluded > 0) {
+    lines.push(`| Studies included in previous version of review | ${counts.previousStudiesIncluded} |`)
+    lines.push(`| Total studies included in review (previous + current) | ${counts.includedTotal} |`)
+  }
   lines.push(`| Reports of included studies | ${counts.reportsOfIncludedStudies} |`)
   lines.push(`| Open screening conflicts | ${counts.conflicts} |`)
   lines.push(`| Records without a title/abstract decision | ${counts.recordsWithoutDecision} |`)

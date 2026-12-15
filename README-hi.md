@@ -6,7 +6,7 @@
 
 # dsh-sr-ledger
 
-वर्तमान संस्करण `0.2.11`।
+वर्तमान संस्करण `0.2.12`।
 
 **समीक्षा में टिकने वाला व्यवस्थित-समीक्षा लेजर: केवल-जोड़ना, दोहरी स्क्रीनिंग, PRISMA 2020, ऑडिट से सत्यापन-योग्य।**
 
@@ -17,7 +17,7 @@
 [English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()
+[![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.9.0-brightgreen.svg)]()
 
 </div>
 
@@ -61,6 +61,7 @@ README का hero अब **वास्तविक टूल-परिणा�
 | पूर्ण पाठ पर बहिष्कृत (+ कारण) | व्युत्पन्न; कारण अनिवार्य |
 | शामिल अध्ययन | अंतिम पूर्ण-पाठ समावेशन |
 | शामिल अध्ययनों की रिपोर्टें | `manual.reportsOfIncludedStudies` (डिफ़ॉल्ट = शामिल) |
+| समीक्षा के पिछले संस्करण में शामिल अध्ययन | `manual.previousStudiesIncluded` (वैकल्पिक; > 0 होने पर पिछले + वर्तमान कुल के साथ दिखाया जाता है) |
 
 ## इंटीग्रिटी समस्याएँ (कभी छिपाई नहीं जातीं)
 
@@ -92,9 +93,9 @@ README का hero अब **वास्तविक टूल-परिणा�
 
 | | |
 |---|---|
-| DeepSeek Harness | **`dsh-v0.2.2-rc.4`** (2026-11-18 को सत्यापित); peer `>=0.2.2-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0` |
+| DeepSeek Harness | `dsh-v0.3.0-rc.1` (2026-12-12 को सत्यापित); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; DSH peer श्रेणियाँ `package.json` में हैं। |
 | Node | `^22.19.0 \|\| >=24.9.0` (`24.22.1` पर परीक्षित), केवल ESM |
-| Peers | `@perrylink/dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1` |
+| Peers | `@perrylink/dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.3`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.3` |
 | रनटाइम निर्भरताएँ | **शून्य** |
 
 ```sh
@@ -108,6 +109,7 @@ dsh --profile <name> --dump-config | grep dsh-sr-ledger
 |---|---|---|
 | `enabled` | `true` | `false` होने पर कुछ भी माउंट नहीं होता |
 | `root` | `.sr-ledger` | लेजर रूट (`review.json`, `review-history.jsonl`, journals, `exports/`) |
+| `maxImportChars` | `2000000` | एक `sr_import` कॉल (इनलाइन सामग्री या पथ फ़ाइल) द्वारा स्वीकृत अधिकतम वर्ण |
 
 ## सुरक्षा सीमाएँ
 

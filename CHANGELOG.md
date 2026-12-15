@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.12] - 2026-12-15
+
+### Fixed
+
+- Security, correctness, documentation, and DSH 0.3.x compatibility fixes from the 2026-12-14 audit; peer dependencies aligned to the 0.3 line.
+
 ### Fixed
 
 - Docs: all five READMEs now carry the "current version" line under the title (`0.2.11`, matching `package.json`). No code/API change.

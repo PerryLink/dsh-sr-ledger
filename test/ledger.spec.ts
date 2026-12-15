@@ -172,6 +172,21 @@ describe('prisma', () => {
     expect(table).toContain('GRADE')
   })
 
+  it('surfaces the previous-studies PRISMA boxes when a review is an update', async () => {
+    const rt = runtime()
+    const ids = await seed(rt)
+    await rt.init({ title: 'Updated review', manual: { previousStudiesIncluded: 3 } })
+    await rt.screen({ recordId: ids[1]!, reviewer: 'r1', stage: 'title-abstract', decision: 'include' })
+    await rt.screen({ recordId: ids[1]!, reviewer: 'r1', stage: 'full-text', decision: 'include' })
+    const result = await rt.prisma()
+    expect(result.counts.previousStudiesIncluded).toBe(3)
+    expect(result.counts.included).toBe(1)
+    expect(result.counts.includedTotal).toBe(4)
+    const markdown = await readFile(path.join(root, 'exports', 'prisma.md'), 'utf8')
+    expect(markdown).toContain('Studies included in previous version of review | 3')
+    expect(markdown).toContain('Total studies included in review (previous + current) | 4')
+  })
+
   it('hash-chains protocol revisions and detects tampering', async () => {
     const rt = runtime()
     await seed(rt)
@@ -198,5 +213,36 @@ describe('prisma', () => {
     const result = await rt.prisma()
     expect(result.integrity.ok).toBe(false)
     expect(result.integrity.issues.join(' ')).toContain('event')
+  })
+
+  it('detects tampering with decisions, assessments, records and current review.json', async () => {
+    const rt = runtime()
+    const ids = await seed(rt)
+    await rt.screen({ recordId: ids[0]!, reviewer: 'r1', stage: 'title-abstract', decision: 'include', assessment: { tool: 'RoB2', domain: 'd1', judgement: 'low' } })
+    expect((await rt.ledger().integrity()).ok).toBe(true)
+    const decisionFile = path.join(root, 'decisions.jsonl')
+    const decision = JSON.parse((await readFile(decisionFile, 'utf8')).trim()) as { decision: string }
+    decision.decision = 'exclude'
+    await writeFile(decisionFile, `${JSON.stringify(decision)}\n`, 'utf8')
+    expect((await rt.ledger().integrity()).issues.join(' ')).toContain('decisions.jsonl')
+    decision.decision = 'include'
+    await writeFile(decisionFile, `${JSON.stringify(decision)}\n`, 'utf8')
+    const assessmentFile = path.join(root, 'assessments.jsonl')
+    const assessment = JSON.parse((await readFile(assessmentFile, 'utf8')).trim()) as { judgement: string }
+    assessment.judgement = 'high'
+    await writeFile(assessmentFile, `${JSON.stringify(assessment)}\n`, 'utf8')
+    expect((await rt.ledger().integrity()).issues.join(' ')).toContain('assessments.jsonl')
+    const recordFile = path.join(root, 'records.jsonl')
+    const recordLines = (await readFile(recordFile, 'utf8')).trim().split('\n')
+    const record = JSON.parse(recordLines[0]!) as { title: string }
+    record.title = 'Tampered title'
+    recordLines[0] = JSON.stringify(record)
+    await writeFile(recordFile, `${recordLines.join('\n')}\n`, 'utf8')
+    expect((await rt.ledger().integrity()).issues.join(' ')).toContain('records.jsonl')
+    const reviewFile = path.join(root, 'review.json')
+    const review = JSON.parse(await readFile(reviewFile, 'utf8')) as { title: string }
+    review.title = 'Tampered review'
+    await writeFile(reviewFile, `${JSON.stringify(review, null, 2)}\n`, 'utf8')
+    expect((await rt.ledger().integrity()).issues.join(' ')).toContain('review.json')
   })
 })

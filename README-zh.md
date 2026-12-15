@@ -6,7 +6,7 @@
 
 # dsh-sr-ledger
 
-当前版本 `0.2.11`。
+当前版本 `0.2.12`。
 
 **经得起复核的系统综述账本：只追加、双人筛选、PRISMA 2020、审计可验。**
 
@@ -17,7 +17,7 @@
 [English](README.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()
+[![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.9.0-brightgreen.svg)]()
 
 </div>
 
@@ -61,6 +61,7 @@ README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-sr-ledger
 | 全文阶段排除（+ 理由） | 推导得出；必须给出理由 |
 | 纳入的研究 | 全文阶段最终纳入 |
 | 纳入研究的报告 | `manual.reportsOfIncludedStudies`（默认 = 纳入数） |
+| 上一版综述已纳入的研究 | `manual.previousStudiesIncluded`（可选；> 0 时展示上一版 + 本版合计） |
 
 ## 完整性问题（从不隐藏）
 
@@ -92,9 +93,9 @@ README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-sr-ledger
 
 | | |
 |---|---|
-| DeepSeek Harness | **`dsh-v0.2.2-rc.4`**（2026-11-18 实测）；peer `>=0.2.2-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0` |
+| DeepSeek Harness | `dsh-v0.3.0-rc.1`（最近核验 2026-12-12）；`engines.dsh`：`>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`；DSH peer 包范围见 `package.json`。 |
 | Node | `^22.19.0 \|\| >=24.9.0`（实测 `24.22.1`），仅 ESM |
-| Peer 依赖 | `@perrylink/dsh-research-core ^0.1.0`、`@deepseek-ai/cordis ^4.0.5-alpha.1`、`@deepseek-ai/dsh-tools`、`@deepseek-ai/schemastery ^3.18.5-alpha.1` |
+| Peer 依赖 | `@perrylink/dsh-research-core ^0.1.0`、`@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.3`、`@deepseek-ai/dsh-tools`、`@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.3` |
 | 运行时依赖 | **零** |
 
 ```sh
@@ -108,6 +109,7 @@ dsh --profile <name> --dump-config | grep dsh-sr-ledger
 |---|---|---|
 | `enabled` | `true` | `false` 时不挂载任何内容 |
 | `root` | `.sr-ledger` | 账本根目录（`review.json`、`review-history.jsonl`、各 journal、`exports/`） |
+| `maxImportChars` | `2000000` | 单次 `sr_import` 接受的最大字符数（内联内容或路径文件） |
 
 ## 安全边界
 

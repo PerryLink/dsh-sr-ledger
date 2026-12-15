@@ -128,6 +128,9 @@ export function makeSrImportTool(runtime: SrRuntime, ctx: Context) {
         }
       }
       if (content === undefined) return failure('INVALID_INPUT', 'could not read the import contents')
+      if (content.length > runtime.config.maxImportChars) {
+        return failure('TOO_LARGE', `import is ${content.length} characters, the limit is ${runtime.config.maxImportChars}; trim the export or raise maxImportChars`)
+      }
       const format = args.format === undefined ? undefined : args.format as ImportFormat
       if (format !== undefined && !['ris', 'bibtex', 'csl-json', 'csv'].includes(format)) {
         return failure('INVALID_FORMAT', `unknown format "${format}"; use ris|bibtex|csl-json|csv`)

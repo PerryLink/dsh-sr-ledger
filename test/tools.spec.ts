@@ -142,6 +142,15 @@ describe('tools', () => {
     expect(empty.error.code).toBe('EMPTY_IMPORT')
   })
 
+  it('rejects an import larger than the configured character limit', async () => {
+    const tiny = new SrRuntime({ config: resolveConfig({ root, maxImportChars: 100 }), now: () => AT })
+    const tool = makeSrImportTool(tiny, { get: () => undefined } as never)
+    const value = (await tool.execute({ content: 'x'.repeat(101) }, EXEC)) as { ok: false; error: { code: string; message: string } }
+    expect(value.ok).toBe(false)
+    expect(value.error.code).toBe('TOO_LARGE')
+    expect(value.error.message).toContain('100')
+  })
+
   it('failure branch carries a stable code', async () => {
     const value = (await makeSrInitTool(runtime()).execute({}, EXEC)) as { ok: false; error: { code: string } }
     expect(value.ok).toBe(false)
