@@ -6,7 +6,7 @@
 
 # dsh-sr-ledger
 
-Current version `0.2.13`.
+Current version `0.2.14`.
 
 **A systematic-review ledger that survives review: append-only, dual-screened, PRISMA 2020, audit-verifiable.**
 
