@@ -6,7 +6,7 @@
 
 import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
-import { stableId } from '@perrylink/dsh-research-core'
+import { stableId } from 'dsh-research-core'
 import type { ResolvedConfig } from './config.ts'
 import {
   SrLedger,

@@ -12,7 +12,7 @@
 
 import { appendFile, mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
-import { canonicalJson, createAuditEvent, sha256Hex, stableId, verifyAuditChain, type AuditEvent } from '@perrylink/dsh-research-core'
+import { canonicalJson, createAuditEvent, sha256Hex, stableId, verifyAuditChain, type AuditEvent } from 'dsh-research-core'
 
 /** Screening stages in PRISMA order. */
 export type ScreenStage = 'title-abstract' | 'full-text'
