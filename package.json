@@ -1,6 +1,6 @@
 {
   "name": "dsh-sr-ledger",
-  "version": "0.2.16",
+  "version": "0.2.17",
   "description": "Systematic-review ledger for DeepSeek Harness: PRISMA 2020 protocol revisions, dual screening with conflict adjudication, RoB 2/ROBINS-I/GRADE assessments, derived PRISMA counts with integrity checks, and export bundles backed by a hash-chained append-only journal.",
   "author": "PerryLink contributors",
   "repository": {

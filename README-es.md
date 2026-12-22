@@ -6,7 +6,7 @@
 
 # dsh-sr-ledger
 
-Versión actual `0.2.16`.
+Versión actual `0.2.17`.
 
 **Un registro de revisión sistemática que sobrevive a la revisión: solo-anexar, doble cribado, PRISMA 2020, verificable por auditoría.**
 
