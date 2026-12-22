@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "系统综述账本",
-    "description": "经得起复核的系统综述账本：只追加、双人筛选、PRISMA 2020、审计可验。记录方案、每条筛选决策、冲突裁决与 RoB/GRADE 评估，再推导 PRISMA 流程。"
+    "description": "面向 DeepSeek Harness 的系统综述审计账本：记录 PRISMA 2020 方案修订、双人筛选与冲突裁决、RoB 2/ROBINS-I/GRADE 评估，并导出可验哈希链证据包。",
+    "detail": "提供 sr_init、sr_import、sr_screen 与 sr_prisma 四个工具，支持 RIS/BibTeX/CSL-JSON/CSV 导入去重、强制双人筛选与裁决记录，并自动推导 PRISMA 2020 计数与完整性核验。"
   }
 }

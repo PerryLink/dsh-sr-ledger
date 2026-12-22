@@ -1,30 +1,9 @@
 [
   {
-    "path": "docs/assets/dsh-sr-ledger-hero-en-light.webp",
-    "kind": "hero",
-    "alt": "dsh-sr-ledger generated hero banner (English, light)",
-    "caption": "Illustrative mockup: generated hero banner retained for external links; the README hero is now the real tool-result-card screenshot.",
-    "illustrative": true
-  },
-  {
-    "path": "docs/assets/dsh-sr-ledger-hero-zh-light.webp",
-    "kind": "hero",
-    "alt": "dsh-sr-ledger generated hero banner (Chinese, light)",
-    "caption": "Illustrative mockup: generated hero banner retained for external links; the README hero is now the real tool-result-card screenshot.",
-    "illustrative": true
-  },
-  {
-    "path": "docs/assets/dsh-sr-ledger-demo.gif",
-    "kind": "demo",
-    "alt": "Animated dsh-sr-ledger terminal session",
-    "caption": "Illustrative mockup: generated demo frames retained for external links.",
-    "illustrative": true
-  },
-  {
     "path": "docs/assets/dsh-sr-ledger-tool-card-2026-12-13.png",
     "kind": "tool-result-card",
-    "alt": "dsh-sr-ledger real tool-result card: the sr_import call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine the real parse/dedup summary (parsed 4, added 3, duplicate 1, skipped 1 plus the skip warning); the same turn also records 5 real sr_screen decisions and the PRISMA 2020 counts derived by sr_prisma from the append-only ledger (1 included, 1 excluded at title/abstract, 1 excluded at full text, ledger chain intact / 7 events)",
-    "caption": "Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>sr_import</code> tool result \u2014 the input is a BibTeX export constructed from the tool schema (3 usable records + 1 duplicate DOI + 1 title-less entry, which trigger the real dedup/skip counting) and the output is the tool's genuine the real parse/dedup summary (parsed 4, added 3, duplicate 1, skipped 1 plus the skip warning); the same turn also records 5 real sr_screen decisions and the PRISMA 2020 counts derived by sr_prisma from the append-only ledger (1 included, 1 excluded at title/abstract, 1 excluded at full text, ledger chain intact / 7 events). The session is a fixture built from the real tool output and loaded by the host, not a mockup.",
+    "alt": "dsh-sr-ledger real tool-result card: the sr_import call expanded in the DeepSeek Harness Web UI, showing parse and deduplication counts plus PRISMA 2020 derivation",
+    "caption": "Real screenshot (2026-12-13, DSH dsh-v0.3.0-rc.1): the Web UI rendering of the sr_import tool result — parsed 4, added 3, duplicate 1, skipped 1, alongside 5 real sr_screen decisions and derived PRISMA 2020 counts.",
     "real": true,
     "input_constructed": true,
     "dsh_version": "dsh-v0.3.0-rc.1",

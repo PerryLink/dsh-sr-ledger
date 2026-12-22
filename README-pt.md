@@ -23,6 +23,10 @@ Versão atual `0.2.16`.
 
 ---
 
+<!-- automd:npm-downloads -->
+> Downloads acumulados no npm: **4,372** (2026-11-08 a 2026-12-21, [API oficial](https://api.npmjs.org/downloads/point/2026-11-08:2026-12-21/dsh-sr-ledger); contagem bruta do npm incl. CI/espelhos/bots)
+<!-- /automd:npm-downloads -->
+
 ## O que ele faz
 
 - **`sr_init`** — cria/revê o protocolo (PICO, critérios de inclusão/exclusão, contagens de identificação por fonte, caixas PRISMA manuais) e importa registros (deduplicados por DOI/PMID/arXiv/título). Cada chamada é uma nova revisão mais um evento de auditoria; a revisão completa também é anexada a `review-history.jsonl`, de modo que os critérios sob os quais uma decisão foi tomada continuam reconstruíveis.
