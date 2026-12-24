@@ -6,13 +6,13 @@
 
 # dsh-sr-ledger
 
-Versión actual `0.2.17`.
+Versión actual `0.2.18`.
 
 **Un registro de revisión sistemática que sobrevive a la revisión: solo-anexar, doble cribado, PRISMA 2020, verificable por auditoría.**
 
 *Registra el protocolo, cada decisión de cribado con revisor y etapa, las adjudicaciones de conflictos y las evaluaciones RoB/GRADE — y después deriva el flujo PRISMA y exporta la tabla de evidencia. Nada se resuelve en silencio.*
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
+Última verificación: DeepSeek Harness `dsh-v0.4.0-alpha.1` (2026-12-24).
 
 [English](README.md) · [简体中文](README-zh.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -97,7 +97,7 @@ El hero del README es ahora una **captura real de la tarjeta de resultado de la 
 
 | | |
 |---|---|
-| DeepSeek Harness | `dsh-v0.3.0-rc.4` (verificado 2026-12-18); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; los rangos de peers DSH están en `package.json`. |
+| DeepSeek Harness | `dsh-v0.4.0-alpha.1` (verificado 2026-12-18); `engines.dsh`: `>=0.4.0-alpha.1 <0.4.0-0 \|\| >=0.4.0-alpha.1 <0.4.0-0 \|\| >=0.4.0-alpha.1 <0.4.0-0`; los rangos de peers DSH están en `package.json`. |
 | Node | `^22.19.0 \|\| >=24.9.0` (probado en `24.22.1`), solo ESM |
 | Peers | `dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.3`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.3` |
 | Dependencias de ejecución | **cero** |
