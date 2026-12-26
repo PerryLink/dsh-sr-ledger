@@ -38,7 +38,7 @@ plugins:
     maxImportChars: 2000000
 ```
 
-依次通过 `sr_init` 初始化方案、`sr_import` 导入题录、`sr_screen` 记录筛选与质量评估、以及 `sr_prisma` 校验审计链并导出 PRISMA 2020 产物。
+安装后在对话中直接试一句：`用 sr_init 初始化系统综述方案并定义 PICO 标准，再用 sr_import 导入 ./refs.ris 题录`。随后用 `sr_screen` 记录双人筛选与偏倚评估，用 `sr_prisma` 校验审计链并导出 PRISMA 2020 产物。
 
 ## 核心能力
 

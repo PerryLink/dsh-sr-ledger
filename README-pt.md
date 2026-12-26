@@ -105,6 +105,8 @@ O hero do README é agora uma **captura real do cartão de resultado da ferramen
 ```sh
 dsh plugin --profile <name> add dsh-research-core dsh-sr-ledger
 dsh --profile <name> --dump-config | grep dsh-sr-ledger
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String dsh-sr-ledger
 ```
 
 ## Configuração

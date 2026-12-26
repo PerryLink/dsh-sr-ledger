@@ -38,7 +38,7 @@ plugins:
     maxImportChars: 2000000
 ```
 
-Initialize a review with `sr_init`, import bibliographic files via `sr_import`, record screening and risk-of-bias decisions with `sr_screen`, and export verified PRISMA 2020 outputs using `sr_prisma`.
+Try a first prompt in chat: `Use sr_init to create a systematic review protocol with PICO criteria, then import ./refs.ris via sr_import`. Continue with `sr_screen` for dual screening and `sr_prisma` to export verified PRISMA 2020 outputs.
 
 ## Core Capabilities
 
