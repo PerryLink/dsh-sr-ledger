@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.9.0-brightgreen.svg)]() [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
-[English](README.md) | 简体中文
+[English](README-en.md) | 简体中文
 
 **基于哈希链只追加日志的系统综述台账：支持双人筛选、冲突仲裁、RoB 2 / ROBINS-I / GRADE 评估与 PRISMA 2020 审计导出。**
 
