@@ -34,6 +34,7 @@ export function makeSrPrismaTool(runtime: SrRuntime) {
       '',
       'Counts are derived from the append-only decision ledger; manual boxes stay labelled. Open conflicts, exclusions without reasons, unknown records and chain corruption are reported as issues instead of being smoothed over. Writes prisma.json, prisma.md, evidence-table.md and ledger.json under `<root>/exports`.',
     ].join('\n'),
+    isConcurrencySafe: () => false,
     parameters: {},
     output: {
       schema: OUTPUT_SCHEMA,
@@ -51,7 +52,8 @@ export function makeSrPrismaTool(runtime: SrRuntime) {
         ]
       },
     },
-    async execute() {
+    async execute(_args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'sr_prisma cancelled' } }
       try {
         const result = await runtime.prisma()
         return {

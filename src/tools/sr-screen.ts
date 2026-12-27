@@ -34,6 +34,7 @@ export function makeSrScreenTool(runtime: SrRuntime) {
       '',
       'Assessments accept tool RoB2 / ROBINS-I / GRADE with a domain and a judgement (low / some-concerns / high / unclear), and are written to the same append-only ledger.',
     ].join('\n'),
+    isConcurrencySafe: () => false,
     parameters: {
       recordId: { type: 'string', required: true, description: 'Record id returned by sr_init.' },
       reviewer: { type: 'string', required: true, description: 'Reviewer id or name.' },
@@ -56,7 +57,8 @@ export function makeSrScreenTool(runtime: SrRuntime) {
         ]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'sr_screen cancelled' } }
       try {
         const result = await runtime.screen(args as Parameters<SrRuntime['screen']>[0])
         return {

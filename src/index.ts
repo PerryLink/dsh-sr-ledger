@@ -48,6 +48,7 @@ export { makeSrPrismaTool } from './tools/sr-prisma.ts'
  * @param config - raw plugin config.
  */
 export function apply(ctx: Context, config: ConfigShape): void {
+  if ((ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal?.aborted) return
   const resolved = resolveConfig(config)
   const logger = ctx.logger('sr-ledger')
   if (!resolved.enabled) {

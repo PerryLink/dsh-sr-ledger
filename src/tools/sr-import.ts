@@ -82,6 +82,7 @@ export function makeSrImportTool(runtime: SrRuntime, ctx: Context) {
       '',
       'Parses a reference-manager export into structured records and appends them through the same `sr_init` path as hand-entered records (deduplicated by DOI/PMID/arXiv/title; the protocol revision is bumped and audited). It does not search, fetch PDFs or invent identifiers; entries without a title are skipped and counted. Pass `content`, or `path` when `ctx.fs` is mounted.',
     ].join('\n'),
+    isConcurrencySafe: () => false,
     parameters: {
       content: { type: 'string', description: 'The export file contents (inline).' },
       path: { type: 'string', description: 'Path to the export file; requires ctx.fs (workspace-relative or absolute).' },
@@ -103,6 +104,7 @@ export function makeSrImportTool(runtime: SrRuntime, ctx: Context) {
       },
     },
     async execute(input: unknown, exec: ToolRunContext) {
+      if (exec?.signal?.aborted) return failure('ABORTED', 'sr_import cancelled')
       const args = (input ?? {}) as {
         content?: string
         path?: string

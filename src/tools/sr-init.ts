@@ -34,6 +34,7 @@ export function makeSrInitTool(runtime: SrRuntime) {
       '',
       'This tool records; it does not search. Import records from paper-search/Zotero/PubMed exports.',
     ].join('\n'),
+    isConcurrencySafe: () => false,
     parameters: {
       title: { type: 'string', description: 'Review title (required on the first call).' },
       pico: { type: 'json', description: '{population, intervention, comparison, outcome}.' },
@@ -55,7 +56,8 @@ export function makeSrInitTool(runtime: SrRuntime) {
         ]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'sr_init cancelled' } }
       try {
         const result = await runtime.init((args ?? {}) as Parameters<SrRuntime['init']>[0])
         return { ok: true as const, review: result.review as never, imported: result.imported as never, recordCount: result.recordCount }
