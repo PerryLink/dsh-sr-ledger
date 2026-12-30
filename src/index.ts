@@ -17,6 +17,7 @@ import { makeSrImportTool } from './tools/sr-import.ts'
 import { makeSrInitTool } from './tools/sr-init.ts'
 import { makeSrPrismaTool } from './tools/sr-prisma.ts'
 import { makeSrScreenTool } from './tools/sr-screen.ts'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 
 /** Cordis plugin name. */
 export const name = 'sr-ledger'
@@ -48,8 +49,7 @@ export { makeSrPrismaTool } from './tools/sr-prisma.ts'
  * @param config - raw plugin config.
  */
 export function apply(ctx: Context, config: ConfigShape): void {
-  const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
-  if (fiber?.isDisposed || fiber?.signal?.aborted) return
+  if (!isFiberLive(ctx)) return
   const resolved = resolveConfig(config)
   const logger = ctx.logger('sr-ledger')
   if (!resolved.enabled) {
