@@ -253,8 +253,8 @@ export class SrLedger {
     const history = await this.reviewHistory()
     const prevHash = history.at(-1)?.hash ?? null
     const hash = sha256Hex(canonicalJson({ spec, prevHash }))
-    await appendFile(this.paths.reviewHistory, `${JSON.stringify({ spec, prevHash, hash })}\n`, 'utf8')
-    await writeFile(this.paths.review, `${JSON.stringify(spec, null, 2)}\n`, 'utf8')
+    await appendFile(this.paths.reviewHistory, `${JSON.stringify({ spec, prevHash, hash })}\n`, { encoding: 'utf8', mode: 0o600 })
+    await writeFile(this.paths.review, `${JSON.stringify(spec, null, 2)}\n`, { encoding: 'utf8', mode: 0o600 })
     await this.#audit('sr.protocol', { reviewId: spec.reviewId, revision: spec.revision, title: spec.title })
   }
 
