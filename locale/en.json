@@ -2,6 +2,6 @@
   "meta": {
     "title": "Systematic Review Ledger",
     "description": "Audit-verifiable systematic-review ledger for DeepSeek Harness: tracks PRISMA 2020 protocol revisions, dual screening with conflict adjudication, RoB 2/ROBINS-I/GRADE assessments, and hash-chained exports.",
-    "detail": "Provides sr_init, sr_import, sr_screen, and sr_prisma for RIS/BibTeX/CSL-JSON/CSV import and deduplication, dual-reviewer screening, RoB/GRADE tracking, and derived PRISMA 2020 flow and evidence exports."
+    "detail": "docs/MARKET-en.md"
   }
 }
